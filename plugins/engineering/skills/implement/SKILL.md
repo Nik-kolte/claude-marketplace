@@ -173,10 +173,18 @@ reread every prior round:
    and returns `DONE` / `DONE_WITH_CONCERNS` / `BLOCKED` / `NEEDS_MOCKUP`. On `NEEDS_MOCKUP`, dispatch
    `engineering:ui-designer` with the developer's brief, get the human's sign-off, then resume the
    developer on the approved sections (other batches keep moving meanwhile).
-   **On the first round of each batch**, after pushing the branch, the developer runs **only the new
-   regression spec(s) introduced by this batch** (API areas only on a branch preview — see CLAUDE.md)
-   before handing off to the reviewer. Script/test-infrastructure faults found in that run are the
+   **Scoped regression, always.** After pushing the branch the developer runs the new/changed spec(s) of this
+   batch **plus the affected specs** (`npm run test:regression:affected -- <release-branch> --list`, where the
+   repo has it) before handing off to the reviewer. **Never the whole API area or the full suite per batch,
+   and never the full suite after a fix round:** a fix round re-runs only the failing specs plus the specs
+   mapped to the files the fix touched. Script/test-infrastructure faults found in these runs are the
    developer's own fix round, not a reviewer finding.
+   **Specs that cannot run on a branch alias** (pages/journeys) **are unproven.** The developer reads every
+   new locator's role and every assertion against the component source, and runs them once on the stable
+   test environment before review if the batch can reach it; otherwise the brief says so and the tester
+   expects script defects.
+   **Briefs stay small.** Point the developer at the batch's own section of the stage file (or its batch file),
+   never "the stage file", and at the tail of `retro.md` only.
 2. Generate the diff (against the pre-change baseline) into the working dir — this is your bookkeeping.
 3. Dispatch **`engineering:reviewer`** (model: `opus` — judgment) with the diff + `plan.md` path. It writes
    `review-N.md` and a worklog entry itself, and returns a verdict: **APPROVE** / **APPROVE-WITH-NITS** /
@@ -278,6 +286,9 @@ required-env list and the failing output — an agent's "blocked" is a hypothesi
 claim.
 
 ## Step 7 — Finish the phase
+
+Before handing off to test, **diff the base branch (e.g. `origin/staging`) against the release branch**; if the
+base moved after the cut, do the sync merge here, inside implement, so test never starts on a stale release.
 
 When the reviewer approves:
 - **Consolidate** the stage file's **Execution Log** from the `worklog.md` entries (what was built, what was

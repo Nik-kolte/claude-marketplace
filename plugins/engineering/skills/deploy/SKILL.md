@@ -21,6 +21,10 @@ Present exactly what will happen and where (target environment, migrations to ru
 **Do not proceed until the human approves.** For a cloud target, first confirm the resources actually
 exist — see Step 3.
 
+**List every open pre-promotion runbook item** (recon, backups, human-run steps marked "before promotion") in
+the approval prompt and ask for each explicitly, or record that the human waived it. Stage 40 merged before the
+human ran recon Q1 to Q4, leaving the post-deploy "sums unchanged" check with no baseline.
+
 **For stages with data migrations/backfills**, the GATE E presentation leads with the stage's **production
 data operations checklist** (from stage-prep): read-only recon done, backup/rollback, endpoint guard,
 ordering vs. the code deploy, and exactly who runs what (agents may lack prod credentials — then the human

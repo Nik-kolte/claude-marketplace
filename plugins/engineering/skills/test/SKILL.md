@@ -58,6 +58,11 @@ skipped for missing credentials explicitly in the report.
 
 The tester returns **PASS** or **FAIL** with the report path.
 
+**Regression scope policy.** The **full suite runs once**, in round 1 on the stable test environment. Every
+later round (after fix rounds) is **scoped**: the failing specs, the specs mapped to the fix's changed files
+(the repo's affected-spec runner), and any spec the fix round's brief names. Never re-run the full suite
+because a fix landed. Never enable `DEBUG=pw:api` (it prints secret headers into the transcript).
+
 ## Step 2 — GATE D: human sign-off
 
 - **PASS (clean):** present the result; the human signs off to advance to **`engineering:deploy`**. At the
@@ -89,6 +94,11 @@ escalation ladder (architect for stalls, human at GATE C for real design decisio
 also updates the stage file's open-follow-ups list (items it resolved). When the fixes are
 review-clean, **return here and re-run the tester** (Step 1) to confirm the batch is resolved and nothing
 regressed.
+
+**Before Step 4 (hand-off), ask the human once:** "Run the full regression again before deploy, yes or no?"
+List the files changed since the last full run and the specs that were run scoped. Default recommendation: no,
+unless the fix rounds touched shared code (auth, tenancy, totals, the engine) or more than a handful of files.
+Record the answer in the stage file; if the human says no, record the carried verification gap.
 
 Repeat test → sign-off → fix → re-test until the tester returns PASS and the human signs off to proceed.
 

@@ -65,6 +65,11 @@ cycle, have it propose a split (independent pieces + order). Bring the split opt
 ## Step 2 — GATE 0: human approves the stage target & scope
 
 Present the proposed stage target and scope to the human plainly (what's in, what's out, why this size).
+**Settle every rule now, not after test.** Any rule that is "provisional, waiting on an outside answer" gets an
+**interim rule from the human here**, recorded as such, so it is not a post-PASS scope addition (Stage 40 added
+three rules after PASS, each costing a docs, code, review and re-test cycle). Any departure from an established
+convention (e.g. a formula-set's `{param.x}` pattern) is a Gate 0 question, not a doc note. When a design lets data
+authors widen a match or a rule, ask "what does a careless item or row do?" before lock.
 **Do not proceed until they approve.** If they want changes, loop back to Step 1. Approval here is what
 everything downstream is measured against — take it seriously.
 
@@ -128,6 +133,18 @@ deviates from plan, and the task file then reads as if it predates the very work
 
 Keep it reconciled with reality: if the code has already moved past what an old stage file claims, fix the
 doc.
+
+**Stage file shape (token cost).** Keep the stage file's top part a **short brief (about 5 KB)**: target, scope,
+batch list, decisions index, gates. Put each batch's plan, ACs and test notes in its **own file**
+(`stage-N/batch-X.md`), so a developer or reviewer dispatch reads the brief plus one batch file, never a 100 KB
+document. The Execution Log stays in the brief as one row per batch. Each agent dispatch is billed for every
+byte it re-reads on every turn, so size is cost.
+
+**Facts are copied, not written fresh.** Column types, filter shapes and enums come from the schema, the
+existing `by-page.sql` and the code (cite the enum or file the value was checked against); runbook steps that
+name a screen control are dry-run in the Test Org before they reach the human. An API batch lists the data
+source and role gate for every signed-off picker or dropdown. Put a "next free decision number" line in the
+stage file header.
 
 ## Step 4 — Cut the stage branch
 

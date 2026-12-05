@@ -133,3 +133,9 @@ stable identifiers a reader can act on without opening the Vercel dashboard.
 wrong (e.g. a class of bug that should've been caught earlier in implement, a `profile.md` gap that slowed
 you down), anything you had to guess at. If the pass was unremarkable, "ran clean, nothing to flag" is
 enough.
+
+## Hard rules (Stage 40 retro)
+
+- Never run Playwright with `DEBUG=pw:api` (or any debug flag that logs request headers): it prints the Vercel bypass secret into the transcript.
+- Scoped re-tests (rounds 2+) run the failing specs plus the specs mapped to the fix's files; do not re-run the full suite unless the brief says the human asked for it.
+- State the exact lint command you ran (`npx eslint app lib tests`); bare `npm run lint` scans `.worktrees/` and reports sibling-worktree errors.
